@@ -1,4 +1,12 @@
-# 直播歌词上屏
+# Live Lyrics Overlay — 直播歌词上屏
+
+Turns the song playing in Soda Music (汽水音乐) into a live lyrics subtitle for streaming: add one OBS browser source and lyrics update line by line. Reads the Windows media session, fetches timed lyrics with fallbacks, caches locally.
+
+**Tech stack:** Python, Windows media session APIs, OBS browser source
+
+**Quick start:** Windows + OBS; double-click `启动歌词上屏.bat`, add browser source `http://127.0.0.1:8770/` (1920x300).
+
+---
 
 > 把电脑汽水音乐正在播的歌，实时变成一条**直播用歌词字幕**。
 > OBS 加一个「浏览器源」就能上屏；不用摄像头、不动推流设置。
@@ -94,3 +102,7 @@
 - 选播放器的规则与监听脚本一致：优先「正在播放」的会话，其次第一个有歌名的（暂停时也能切）。
 - 返回 `{"ok":true,"action":"next","result":"OK"}`；`result` 可能是 `NO_SESSION`（没有播放器）/ `REFUSED`（播放器拒绝，如直播流）/ `ERR ...`。
 - 单次约 1~2 秒（每次起一个脚本进程 + 一次 WinRT 往返），手机端点击后短暂延迟属正常。
+
+## License
+
+MIT — see [LICENSE](LICENSE).
